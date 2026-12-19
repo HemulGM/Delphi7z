@@ -809,7 +809,7 @@ begin
         begin
           NewName := TPath.GetTempFileName;
           try
-            NewTemp := TFileStream.Create(NewName, fmOpenReadWrite or fmShareExclusive);
+            NewTemp := TFileStream.Create(NewName, fmCreate or fmShareExclusive);
           except
             TFile.Delete(NewName);
             raise;
@@ -925,7 +925,7 @@ begin
   FTempName := TPath.GetTempFileName;
   FTemporaryFiles.Add(FTempName);
   try
-  FSpool := TFileStream.Create(FTempName, fmOpenReadWrite or fmShareExclusive);
+  FSpool := TFileStream.Create(FTempName, fmCreate or fmShareExclusive);
   DecodeStreams(FStreams, FSpool);
   for I := 0 to High(FEntries) do
     if FEntries[I].HasCRC then
